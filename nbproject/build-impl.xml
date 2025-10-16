@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="QuanLySinhVien-impl" default="default" basedir=".." xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:jaxrpc="http://www.netbeans.org/ns/j2se-project/jax-rpc">
+    <target name="default" depends="compile"/>
+    
+    <target name="init">
+        <property file="nbproject/project.properties"/>
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+    
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" 
+               classpath="${javac.classpath}" 
+               source="${javac.source}" 
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               includeantruntime="false"/>
+    </target>
+    
+    <target name="jar" depends="compile">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}">
+            <zipgroupfileset dir="lib" includes="*.jar"/>
+        </jar>
+    </target>
+    
+    <target name="run" depends="compile">
+        <java classname="${main.class}" classpath="${run.classpath}" fork="true"/>
+    </target>
+    
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>

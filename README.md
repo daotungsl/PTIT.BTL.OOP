@@ -2,6 +2,16 @@
 
 Ứng dụng quản lý sinh viên sử dụng Java Swing và JDBC kết nối với MySQL Database.
 
+**✨ Đặc biệt: Project có thể mở trong Apache NetBeans với giao diện kéo thả!**
+
+## 📚 Tài liệu hướng dẫn
+
+- **[QUICKSTART.md](QUICKSTART.md)** - Hướng dẫn nhanh 5 phút để bắt đầu
+- **[NETBEANS_GUIDE.md](NETBEANS_GUIDE.md)** - Hướng dẫn chi tiết sử dụng NetBeans GUI Designer
+- **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** - Tổng kết project và checklist
+- **[UI_DESIGN.md](UI_DESIGN.md)** - Mô tả giao diện và tương tác
+- **[README.md](README.md)** - File này - Hướng dẫn tổng quan
+
 ## 📋 Yêu cầu hệ thống
 
 - **Java JDK**: 8 trở lên
@@ -12,8 +22,11 @@
 
 ```
 Code/
-├── database.sql                  # Script tạo database và bảng
-├── src/
+├── nbproject/                    # NetBeans project configuration
+│   ├── project.xml              # Project metadata
+│   ├── project.properties       # Build properties
+│   └── build-impl.xml           # Ant build script
+├── src/                         # Source code
 │   ├── database/
 │   │   └── DatabaseConnection.java   # Quản lý kết nối CSDL
 │   ├── model/
@@ -21,8 +34,16 @@ Code/
 │   ├── dao/
 │   │   └── SinhVienDAO.java         # Data Access Object
 │   └── view/
-│       └── SinhVienForm.java        # GUI Form
-└── README.md
+│       ├── SinhVienForm.java        # GUI Form (Java code)
+│       └── SinhVienForm.form        # GUI Form (NetBeans Designer)
+├── lib/                         # External libraries
+│   └── mysql-connector-java-*.jar   # MySQL JDBC Driver
+├── build/                       # Compiled files (auto-generated)
+├── dist/                        # Distribution JAR (auto-generated)
+├── build.xml                    # Ant build configuration
+├── manifest.mf                  # JAR manifest
+├── database.sql                 # Script tạo database và bảng
+└── README.md                    # Documentation
 ```
 
 ## 🚀 Hướng dẫn cài đặt
@@ -60,20 +81,42 @@ private static final String PASSWORD = ""; // Thay bằng password MySQL của b
 
 ### Bước 5: Compile và chạy ứng dụng
 
+#### Sử dụng Apache NetBeans (Khuyến nghị - Có giao diện kéo thả):
+
+1. **Mở NetBeans IDE**
+2. **File → Open Project**
+3. Chọn thư mục `Code` (thư mục chứa file `build.xml`)
+4. Click **Open Project**
+5. Download MySQL Connector/J từ: https://dev.mysql.com/downloads/connector/j/
+6. Copy file `mysql-connector-java-8.0.xx.jar` vào thư mục `lib/`
+7. Chuột phải vào project → **Properties** → **Libraries** → **Add JAR/Folder**
+8. Chọn file jar trong thư mục `lib/` (nếu chưa tự động thêm)
+9. Nhấn **F6** hoặc Click nút ▶️ **Run Project**
+
+**Chỉnh sửa giao diện bằng kéo thả:**
+- Mở file `SinhVienForm.java` trong package `view`
+- NetBeans sẽ hiển thị tab **Design** và **Source**
+- Click tab **Design** để kéo thả các components
+- Các thay đổi sẽ tự động được lưu vào file `.form`
+
 #### Sử dụng Command Line:
 
 ```bash
 # Di chuyển đến thư mục Code
 cd "d:\Study\PTIT\SEM2\OOP\BTL\Code"
 
-# Compile (thêm MySQL Connector vào classpath)
-javac -cp ".;mysql-connector-java-8.0.xx.jar" -d bin src/model/*.java src/database/*.java src/dao/*.java src/view/*.java
+# Build bằng Ant
+ant compile
 
 # Chạy ứng dụng
-java -cp "bin;mysql-connector-java-8.0.xx.jar" view.SinhVienForm
+ant run
+
+# Hoặc tạo file JAR
+ant jar
+java -jar dist/QuanLySinhVien.jar
 ```
 
-#### Sử dụng IDE (Eclipse/IntelliJ/NetBeans):
+#### Sử dụng IDE khác (Eclipse/IntelliJ):
 
 1. Import project vào IDE
 2. Thêm `mysql-connector-java-x.x.xx.jar` vào Build Path/Libraries
@@ -121,16 +164,28 @@ java -cp "bin;mysql-connector-java-8.0.xx.jar" view.SinhVienForm
 ## 🛠️ Công nghệ sử dụng
 
 - **Java Swing**: Xây dựng giao diện người dùng
+- **NetBeans GUI Designer**: Thiết kế giao diện bằng kéo thả
 - **JDBC (Java Database Connectivity)**: Kết nối và thao tác với MySQL
 - **MySQL**: Hệ quản trị cơ sở dữ liệu
 - **DAO Pattern**: Tách biệt logic truy cập dữ liệu
+- **Apache Ant**: Build automation tool
 
 ## 📝 Lưu ý
 
 1. Đảm bảo MySQL Server đang chạy trước khi khởi động ứng dụng
 2. Kiểm tra thông tin kết nối (URL, username, password) trong `DatabaseConnection.java`
-3. Đảm bảo MySQL Connector/J được thêm vào classpath
+3. Đảm bảo MySQL Connector/J được thêm vào thư mục `lib/`
 4. GPA chỉ nhận giá trị từ 0.0 đến 4.0
+5. **Quan trọng**: Khi chỉnh sửa giao diện trong NetBeans, sử dụng tab **Design**. Không tự ý sửa code trong vùng `<editor-fold>` (Generated Code)
+
+## 🎨 Chỉnh sửa giao diện trong NetBeans
+
+1. Mở `SinhVienForm.java` trong NetBeans
+2. Click tab **Design** ở cuối cửa sổ
+3. Kéo thả components từ Palette (JButton, JTextField, JLabel, etc.)
+4. Chỉnh sửa properties trong cửa sổ Properties
+5. NetBeans tự động tạo code và lưu vào file `.form`
+6. **Không sửa code** trong phần `// <editor-fold defaultstate="collapsed" desc="Generated Code">`
 
 ## ❓ Xử lý lỗi thường gặp
 
