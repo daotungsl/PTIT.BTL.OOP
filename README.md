@@ -6,17 +6,29 @@
 
 ## 📚 Tài liệu hướng dẫn
 
-- **[QUICKSTART.md](QUICKSTART.md)** - Hướng dẫn nhanh 5 phút để bắt đầu
-- **[NETBEANS_GUIDE.md](NETBEANS_GUIDE.md)** - Hướng dẫn chi tiết sử dụng NetBeans GUI Designer
-- **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** - Tổng kết project và checklist
-- **[UI_DESIGN.md](UI_DESIGN.md)** - Mô tả giao diện và tương tác
-- **[README.md](README.md)** - File này - Hướng dẫn tổng quan
+- **[QUICKSTART.md](QUICKSTART.md)** - ⚡ Hướng dẫn nhanh 5 phút để bắt đầu
+- **[XAMPP_SETUP.md](XAMPP_SETUP.md)** - 🔧 Hướng dẫn cài đặt XAMPP và tự động tạo database
+- **[CODE_FIRST_EXPLAINED.md](CODE_FIRST_EXPLAINED.md)** - 📖 Giải thích chi tiết về Code First approach
+- **[NETBEANS_GUIDE.md](NETBEANS_GUIDE.md)** - 🎨 Hướng dẫn chi tiết sử dụng NetBeans GUI Designer
+- **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** - 📊 Tổng kết project và checklist
+- **[UI_DESIGN.md](UI_DESIGN.md)** - 🖼️ Mô tả giao diện và tương tác
+- **[README.md](README.md)** - 📘 File này - Hướng dẫn tổng quan
 
 ## 📋 Yêu cầu hệ thống
 
 - **Java JDK**: 8 trở lên
-- **MySQL Server**: 5.7 trở lên
+- **MySQL Server**: 5.7 trở lên (khuyến nghị dùng XAMPP)
 - **MySQL Connector/J**: 8.0 trở lên (JDBC Driver)
+
+## ✨ Tính năng Code First
+
+**Ưu điểm lớn nhất của project này:**
+- 🚀 **Không cần tạo database thủ công** - Chỉ cần cài XAMPP và khởi động MySQL
+- 🔄 **Tự động tạo database và bảng** khi chạy ứng dụng lần đầu
+- 📦 **Tự động thêm dữ liệu mẫu** nếu bảng rỗng
+- ✅ **Triển khai nhanh** trên bất kỳ máy tính nào có MySQL
+
+👉 **Xem hướng dẫn chi tiết tại: [XAMPP_SETUP.md](XAMPP_SETUP.md)**
 
 ## 📂 Cấu trúc thư mục
 
@@ -48,17 +60,40 @@ Code/
 
 ## 🚀 Hướng dẫn cài đặt
 
-### Bước 1: Cài đặt MySQL Server
+### 🎯 Phương pháp 1: Sử dụng XAMPP (Khuyến nghị - Dễ nhất)
+
+1. **Cài đặt XAMPP**
+   - Download từ: https://www.apachefriends.org/
+   - Cài đặt và khởi động MySQL trong XAMPP Control Panel
+
+2. **Chạy ứng dụng - Database tự động được tạo!**
+   - Không cần tạo database thủ công
+   - Không cần chạy file SQL
+   - Mọi thứ được xử lý tự động
+
+3. **Cấu hình (nếu cần)**
+   - Mở `src/database/DatabaseConnection.java`
+   - Kiểm tra username (mặc định: `root`) và password (mặc định: để trống)
+
+👉 **Xem hướng dẫn chi tiết: [XAMPP_SETUP.md](XAMPP_SETUP.md)**
+
+### 🛠️ Phương pháp 2: Tạo Database thủ công
+
+#### Bước 1: Cài đặt MySQL Server
 
 1. Download và cài đặt MySQL Server từ: https://dev.mysql.com/downloads/mysql/
 2. Ghi nhớ username và password của MySQL (mặc định username: `root`)
 
-### Bước 2: Tạo Database
+#### Bước 2: Tạo Database (Tùy chọn - Không bắt buộc)
 
+**Cách 1: Để ứng dụng tự tạo (Khuyến nghị)**
+- Bỏ qua bước này, ứng dụng sẽ tự động tạo khi chạy
+
+**Cách 2: Tạo thủ công bằng SQL**
 1. Mở MySQL Command Line hoặc MySQL Workbench
 2. Chạy file `database.sql`:
    ```sql
-   source d:/Study/PTIT/SEM2/OOP/BTL/Code/database.sql
+   source e:/2025/4.PTIT/SEM2/OOP/Code/PTIT.BTL.OOP/database.sql
    ```
    
    Hoặc copy nội dung file và chạy trực tiếp trong MySQL
@@ -198,8 +233,19 @@ java -jar dist/QuanLySinhVien.jar
 - **Giải pháp**: Kiểm tra lại thông tin trong `DatabaseConnection.java`
 
 ### Lỗi: "Unknown database 'quanlysinhvien'"
-- **Nguyên nhân**: Chưa tạo database
-- **Giải pháp**: Chạy file `database.sql` trong MySQL
+- **Nguyên nhân**: MySQL chưa khởi động hoặc lỗi tạo database tự động
+- **Giải pháp**: 
+  1. Kiểm tra MySQL đã chạy chưa (XAMPP Control Panel)
+  2. Khởi động lại ứng dụng - database sẽ tự động được tạo
+  3. Nếu vẫn lỗi, tạo thủ công bằng file `database.sql`
+
+### Lỗi: "Port 3306 already in use"
+- **Nguyên nhân**: Port MySQL bị ứng dụng khác chiếm dụng
+- **Giải pháp**: Xem chi tiết trong [XAMPP_SETUP.md](XAMPP_SETUP.md#xử-lý-lỗi-thường-gặp)
+
+### Hiển thị tiếng Việt bị lỗi (???, □□□)
+- **Nguyên nhân**: Encoding không đúng
+- **Giải pháp**: Database đã được cấu hình utf8mb4 tự động. Nếu vẫn lỗi, xem hướng dẫn trong [XAMPP_SETUP.md](XAMPP_SETUP.md#5-lỗi-charsetencoding-tiếng-việt)
 
 ## 👨‍💻 Tác giả
 
